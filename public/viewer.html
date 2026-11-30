@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR" data-fj-theme="aero">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<meta property="og:title" content="Assista à minha tela ao vivo">
+<meta property="og:description" content="Abre direto no navegador, sem instalar nada.">
+<title>Assistir tela</title>
+<link rel="stylesheet" href="/frutiger.css"><link rel="stylesheet" href="/style.css"><link rel="icon" href="data:,">
+</head>
+<body class="fj-bg-aero viewer">
+<main id="theater">
+  <video id="video" autoplay playsinline muted></video>
+  <section id="panel" class="fj-window" aria-labelledby="panel-title">
+    <div class="fj-window__header"><h1 id="panel-title" class="fj-window__title-group">Transmissão ao vivo</h1></div>
+    <div class="fj-window__body">
+      <p id="status" role="status" hidden></p>
+      <form id="who">
+        <label for="name" id="name-label">Qual é o seu nome?</label>
+        <input id="name" class="fj-input" maxlength="40" autocomplete="nickname" enterkeyhint="go" placeholder="Seu nome">
+        <button id="save" class="fj-button fj-button--lg fj-button--primary">Entrar</button>
+        <small>Todos no chat veem seu nome. Quem transmite também vê seu navegador, a qualidade da conexão e se esta aba está aberta.</small>
+      </form>
+    </div>
+  </section>
+  <div id="controls" hidden>
+    <button id="sound" class="fj-button fj-button--md fj-button--glass" hidden>Ativar som</button>
+    <button id="rename" class="fj-button fj-button--md fj-button--glass">Mudar nome</button>
+    <button id="full" class="fj-button fj-button--md fj-button--glass">Tela cheia</button>
+    <button id="toggle" class="fj-button fj-button--md fj-button--primary" aria-controls="chat">Chat</button>
+  </div>
+</main>
+<aside id="chat" class="chat fj-window" aria-labelledby="chat-title" hidden>
+  <div class="fj-window__header"><h2 id="chat-title" class="fj-window__title-group">Chat</h2><button id="close" class="fj-window__btn fj-window__btn--close" aria-label="Fechar chat"></button></div>
+  <ol id="messages" role="log" aria-label="Mensagens" tabindex="0"></ol>
+  <form id="say">
+    <input id="text" class="fj-input" maxlength="500" autocomplete="off" aria-label="Mensagem" placeholder="Escreva para todos">
+    <button class="fj-button fj-button--md fj-button--primary">Enviar</button>
+    <p id="chat-error" role="alert"></p>
+  </form>
+</aside>
+<script type="module" src="/viewer.js"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pt-BR" data-fj-theme="aero">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compartilhar tela</title>
+<link rel="stylesheet" href="/frutiger.css"><link rel="stylesheet" href="/style.css"><link rel="icon" href="data:,">
+</head>
+<body class="fj-bg-aero">
+<main class="room">
+  <section class="fj-window stage" aria-labelledby="title">
+    <div class="fj-window__header"><h1 id="title" class="fj-window__title-group">Compartilhar tela</h1><span id="live" class="fj-badge fj-badge--danger" hidden>Ao vivo</span></div>
+    <div class="screen">
+      <video id="preview" muted autoplay playsinline hidden aria-label="Prévia do que você está compartilhando"></video>
+      <div id="setup">
+        <p class="headline">O que você vai mostrar?</p>
+        <fieldset id="modes">
+          <legend class="sr">Tipo de conteúdo</legend>
+          <label><input class="fj-radio" type="radio" name="mode" value="detail" checked><span>Texto e código<small>Letras nítidas, até 30 fps</small></span></label>
+          <label><input class="fj-radio" type="radio" name="mode" value="motion"><span>Vídeo e jogos<small>Movimento fluido, até 60 fps</small></span></label>
+        </fieldset>
+      </div>
+    </div>
+    <div class="bar">
+      <p><strong id="status" role="status">Conectando…</strong><span id="meta"></span></p>
+      <button id="share" class="fj-button fj-button--lg fj-button--primary" disabled>Compartilhar tela</button>
+    </div>
+    <p id="update" role="status" hidden></p>
+    <p id="error" role="alert"></p>
+  </section>
+  <aside>
+    <section class="fj-window" aria-labelledby="invite">
+      <div class="fj-window__header"><h2 id="invite" class="fj-window__title-group">Convide</h2></div>
+      <div class="fj-window__body">
+        <input id="link" class="fj-input" readonly value="Criando link…" aria-label="Link para assistir">
+        <div class="actions">
+          <button id="copy" class="fj-button fj-button--md fj-button--primary" disabled>Copiar link</button>
+          <button id="whats" class="fj-button fj-button--md fj-button--success" disabled>WhatsApp</button>
+          <button id="send" class="fj-button fj-button--md fj-button--glass" disabled hidden>Outros apps</button>
+        </div>
+      </div>
+    </section>
+    <section class="fj-window social" aria-label="Público e chat">
+      <div class="fj-window__header">
+        <div class="fj-segmented-control fj-segmented-control--full-width" role="group" aria-label="Mostrar">
+          <button class="fj-segmented-control__item" data-pane="audience" aria-pressed="true">Público</button>
+          <button class="fj-segmented-control__item" data-pane="chat" aria-pressed="false">Chat</button>
+        </div>
+      </div>
+      <div id="audience" class="pane">
+        <p id="empty">Ninguém entrou ainda. Envie o link e as pessoas aparecem aqui.</p>
+        <ul id="people"></ul>
+        <details id="left" hidden><summary></summary><ul id="gone"></ul></details>
+      </div>
+      <div id="chat" class="chat" hidden>
+        <label class="myname"><span>Seu nome no chat</span><input id="name" class="fj-input" maxlength="40" placeholder="Apresentador"></label>
+        <ol id="messages" role="log" aria-label="Mensagens" tabindex="0"></ol>
+        <form id="say">
+          <input id="text" class="fj-input" maxlength="500" autocomplete="off" aria-label="Mensagem" placeholder="Escreva para todos">
+          <button class="fj-button fj-button--md fj-button--primary">Enviar</button>
+          <p id="chat-error" role="alert"></p>
+        </form>
+      </div>
+    </section>
+  </aside>
+</main>
+<script type="module" src="/host.js"></script>
+</body>
+</html>

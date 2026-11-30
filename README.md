@@ -1,0 +1,32 @@
+# Compartilhar tela
+
+1. Dê dois cliques em `iniciar.bat` (requer Node 22.9+).
+2. Copie o link e envie. Quem recebe só precisa abrir no navegador.
+3. Clique em **Compartilhar tela**.
+
+Deixe a janela do terminal aberta enquanto usar. O link muda a cada vez que o app é aberto; quem tem o link consegue assistir (até 20 pessoas). Só quem está neste computador pode transmitir.
+
+O vídeo vai direto do seu navegador para cada pessoa, então cada uma consome sua banda de upload.
+
+## Redes que bloqueiam conexão direta
+
+Alguns celulares em 4G/5G e redes de empresa precisam de um relay (TURN). Crie uma chave em Cloudflare > Realtime > TURN e salve em um arquivo `.env`:
+
+    TURN_KEY_ID=...
+    TURN_KEY_API_TOKEN=...
+
+## Executável para outras pessoas
+
+Baixe a versão mais recente (Windows 64 bits, não precisa instalar nada):
+
+https://github.com/MatheusMV05/screenshare/releases/latest/download/CompartilharTela.exe
+
+Ele se atualiza sozinho: baixa a versão nova em segundo plano, confere e passa a usá-la na próxima abertura. Seu `.env` não vai junto; quem quiser TURN coloca o próprio `.env` ao lado do executável.
+
+## Publicar uma versão nova
+
+Faça commit das mudanças e rode:
+
+    npm run release
+
+Isso testa, aumenta a versão e envia a tag. O GitHub Actions testa de novo, gera o executável e publica. Para gerar só no seu PC: `npm run build`.

@@ -1,0 +1,25 @@
+{
+  "name": "screenshare",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.9"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "test": "node --test",
+    "build": "node build.js",
+    "release": "npm test && npm version patch && git push --follow-tags"
+  },
+  "dependencies": {
+    "@frutiger.js/core": "^1.14.1",
+    "cloudflared": "^0.7.3",
+    "ws": "^8.23.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "postject": "^1.0.0-alpha.6"
+  },
+  "version": "1.0.0",
+  "feed": "https://api.github.com/repos/MatheusMV05/screenshare/releases/latest"
+}
