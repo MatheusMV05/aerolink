@@ -20,6 +20,6 @@
     "esbuild": "^0.28.2",
     "postject": "^1.0.0-alpha.6"
   },
-  "version": "1.0.0",
+  "version": "1.0.1",
   "feed": "https://api.github.com/repos/MatheusMV05/screenshare/releases/latest"
 }
