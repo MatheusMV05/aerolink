@@ -32,7 +32,7 @@ const chat = createChat({
   isOpen: () => !$('chat').hidden,
   onUnread: n => {
     $('toggle').textContent = n ? `Chat (${n})` : 'Chat'
-    document.title = n ? `(${n}) Assistir tela` : 'Assistir tela'
+    document.title = n ? `(${n}) AeroLink` : 'AeroLink'
   },
 })
 
@@ -52,7 +52,7 @@ function showPanel(withForm) {
   $('privacy').hidden = renaming
   $('state').hidden = playing() || !entered || withForm
   $('panel').hidden = $('who').hidden && $('state').hidden
-  setText($('panel-title'), renaming ? 'Mudar nome' : 'Transmissão ao vivo')
+  setText($('panel-title'), renaming ? 'Mudar nome' : 'AeroLink')
   document.body.classList.toggle('renaming', renaming)
   $('controls').hidden = !entered || renaming
   $('chat').inert = renaming

@@ -31,6 +31,8 @@ const files = {
   '/style.css': ['text/css', read('style.css')],
   '/chat.js': ['text/javascript', read('chat.js')],
   '/frutiger.css': ['text/css', frutiger()],
+  '/favicon.ico': ['image/x-icon', read('favicon.ico')],
+  '/icon.png': ['image/png', read('icon.png')],
   ...(packaged && { '/licencas.txt': ['text/plain', embedded('licencas.txt')] }),
 }
 const hostPage = read('host.html')
@@ -46,10 +48,11 @@ const server = http.createServer((req, res) => {
   res.writeHead(200, {
     'Content-Type': `${type}; charset=utf-8`,
     'Cache-Control': 'no-store',
+    // Both keep the project's first name, which installed copies rely on to find each other and their files.
     'X-App': 'screenshare',
     'X-Content-Type-Options': 'nosniff',
     'Referrer-Policy': 'no-referrer',
-    'Content-Security-Policy': "default-src 'self'; img-src data:; connect-src 'self' ws: wss:; frame-ancestors 'none'; base-uri 'none'",
+    'Content-Security-Policy': "default-src 'self'; img-src 'self' data:; connect-src 'self' ws: wss:; frame-ancestors 'none'; base-uri 'none'",
   }).end(body)
 })
 
@@ -284,7 +287,7 @@ server.once('listening', () => {
   if (packaged) {
     cleanUp(process.execPath)
     keepUpdated()
-    console.log(`Versão ${__VERSION__}`)
+    console.log(`AeroLink ${__VERSION__}`)
   }
   if (packaged) console.log('Deixe esta janela aberta. Feche-a para encerrar.')
   if (shouldOpen) openBrowser(local)

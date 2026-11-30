@@ -6,6 +6,7 @@ import { pipeline } from 'node:stream/promises'
 import { promisify } from 'node:util'
 import { execFile } from 'node:child_process'
 
+// Installed versions look for this exact file name, so it must not change.
 const ASSET = 'CompartilharTela.exe'
 const run = promisify(execFile)
 

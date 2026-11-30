@@ -1,6 +1,14 @@
-# Compartilhar tela
+![AeroLink: compartilhe sua tela por um link](docs/banner.jpg)
 
-1. Dê dois cliques em `iniciar.bat` (requer Node 22.9+).
+# <img src="public/icon.png" width="36" alt=""> AeroLink
+
+Compartilhe a tela do seu PC por um link. Quem recebe assiste no navegador, sem instalar nada.
+
+**[Baixar para Windows](https://github.com/MatheusMV05/aerolink/releases/latest/download/CompartilharTela.exe)**
+
+## Como usar
+
+1. Abra o `CompartilharTela.exe`. Para rodar direto do código, use `iniciar.bat` (requer Node 22.9+).
 2. Copie o link e envie. Quem recebe só precisa abrir no navegador.
 3. Clique em **Compartilhar tela**.
 
@@ -19,7 +27,7 @@ Alguns celulares em 4G/5G e redes de empresa precisam de um relay (TURN). Crie u
 
 Baixe a versão mais recente (Windows 64 bits, não precisa instalar nada):
 
-https://github.com/MatheusMV05/screenshare/releases/latest/download/CompartilharTela.exe
+https://github.com/MatheusMV05/aerolink/releases/latest/download/CompartilharTela.exe
 
 Ele se atualiza sozinho: baixa a versão nova em segundo plano, confere e passa a usá-la na próxima abertura. Seu `.env` não vai junto; quem quiser TURN coloca o próprio `.env` ao lado do executável.
 

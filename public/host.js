@@ -257,7 +257,7 @@ function render() {
   const connected = [...peers.values()].filter(p => p.pc.connectionState === 'connected')
   const up = connected.reduce((sum, p) => sum + (p.stats?.mbps ?? 0), 0)
   setText($('meta'), stream ? `No ar há ${duration(now - startedAt)}${up ? `, enviando ${up.toFixed(1).replace('.', ',')} Mbps` : ''}` : '')
-  document.title = stream ? `(${connected.length}) Ao vivo` : list.length ? `(${list.length}) Compartilhar tela` : 'Compartilhar tela'
+  document.title = stream ? `(${connected.length}) Ao vivo | AeroLink` : list.length ? `(${list.length}) AeroLink` : 'AeroLink'
   if (!online()) return
   if (stream) setText($('status'), connected.length ? `${people(connected.length)} assistindo` : 'Ao vivo, ninguém assistindo ainda')
   else setText($('status'), list.length ? `${people(list.length)} na sala, esperando você` : 'Pronto para compartilhar')

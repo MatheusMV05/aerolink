@@ -29,6 +29,7 @@ small { display: block; font-size: .8125rem; line-height: 1.4; font-weight: 400;
 .fj-button--success { background: linear-gradient(180deg, #4ade80, #15803d 45%, #16803d); border-color: #15803d }
 .fj-button--danger { background: linear-gradient(180deg, #fb7185, #be123c 45%, #d11a45) }
 .fj-input { border-color: #5b9fc9; min-height: 44px }
+.logo { flex: none; width: 26px; height: 26px; margin-block: -3px }
 #link { text-overflow: ellipsis }
 
 .room { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 20px; height: 100dvh; min-height: 600px; padding: 20px; max-width: 1720px; margin: 0 auto }
