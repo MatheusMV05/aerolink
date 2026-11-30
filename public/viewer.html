@@ -13,12 +13,13 @@
   <section id="panel" class="fj-window" aria-labelledby="panel-title">
     <div class="fj-window__header"><h1 id="panel-title" class="fj-window__title-group">Transmissão ao vivo</h1></div>
     <div class="fj-window__body">
-      <p id="status" role="status" hidden></p>
+      <div id="state" role="status" hidden><p id="status"></p><p id="hint"></p></div>
       <form id="who">
         <label for="name" id="name-label">Qual é o seu nome?</label>
         <input id="name" class="fj-input" maxlength="40" autocomplete="nickname" enterkeyhint="go" placeholder="Seu nome">
         <button id="save" class="fj-button fj-button--lg fj-button--primary">Entrar</button>
-        <small>Todos no chat veem seu nome. Quem transmite também vê seu navegador, a qualidade da conexão e se esta aba está aberta.</small>
+        <button type="button" id="cancel" class="fj-button fj-button--lg fj-button--glass" hidden>Cancelar</button>
+        <small id="privacy">Todos no chat veem seu nome. Quem transmite também vê seu navegador, sua conexão e se esta aba está aberta.</small>
       </form>
     </div>
   </section>

@@ -18,12 +18,14 @@ small { display: block; font-size: .8125rem; line-height: 1.4; font-weight: 400;
 /* No blur: filtering around a live video spends GPU time the stream needs. */
 .fj-window, .fj-button--glass, .fj-segmented-control { backdrop-filter: none; -webkit-backdrop-filter: none }
 .fj-window { background: rgb(245 251 255 / .9) }
-.fj-window__title-group { font-size: 1rem }
+.fj-window__title-group { font-size: 1rem; font-weight: 600 }
+.fj-badge--danger { background: #be123c; border-color: #9f1239 }
+.fj-badge::before { display: none }
 /* Keep the gloss behind the label, and deepen the gel so white text stays readable. */
 .fj-button { isolation: isolate; white-space: nowrap }
 .fj-button::before { z-index: -1; opacity: .6 }
 .fj-button--md { min-height: 44px }
-.fj-button--primary { background: linear-gradient(180deg, #0ea5e9, #0369a1 45%, #0284c7) }
+.fj-button--primary { background: linear-gradient(180deg, #0ea5e9, #0369a1 45%, #0574b0) }
 .fj-button--success { background: linear-gradient(180deg, #4ade80, #15803d 45%, #16803d); border-color: #15803d }
 .fj-button--danger { background: linear-gradient(180deg, #fb7185, #be123c 45%, #d11a45) }
 .fj-input { border-color: #5b9fc9; min-height: 44px }
@@ -55,9 +57,11 @@ aside { min-width: 0 }
 /* The library's "full" radius is 50%, which turns wide pills into ellipses. */
 .fj-segmented-control, .fj-segmented-control__item { border-radius: 99px }
 .fj-segmented-control { border-color: #7dbfe4 }
+.fj-button:disabled { opacity: .65 }
 .fj-button--glass { border-color: #7dbfe4; background: linear-gradient(180deg, #fff, #e6f5ff 49%, #cfeafd 50%, #eef9ff) }
-.fj-segmented-control__item { min-height: 36px }
-.fj-segmented-control__item[aria-pressed=true] { color: #fff; text-shadow: 0 1px 1px rgb(0 0 0 / .35); background: linear-gradient(180deg, #38a9dd, #0369a1 50%, #0284c7); box-shadow: inset 0 1px 0 rgb(255 255 255 / .6) }
+.fj-segmented-control__item { min-height: 44px }
+.fj-segmented-control__item[aria-pressed=false] { color: var(--fj-color-text) }
+.fj-segmented-control__item[aria-pressed=true] { color: #fff; text-shadow: 0 1px 1px rgb(0 0 0 / .35); background: linear-gradient(180deg, #38a9dd, #0369a1 45%, #0574b0); box-shadow: inset 0 1px 0 rgb(255 255 255 / .6) }
 .pane { flex: 1; min-height: 0; overflow-y: auto; padding: 12px 16px }
 #empty { color: var(--fj-color-text-muted) }
 #people li, #gone li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 12px; align-items: center; padding: 8px 0; overflow-wrap: anywhere; line-height: 1.35 }
@@ -70,7 +74,7 @@ aside { min-width: 0 }
 #people .watching .state { color: #166534 }
 #people .bad .state { color: #9f1239 }
 #people small { font-variant-numeric: tabular-nums }
-summary { padding: 10px 0; color: var(--fj-color-text-muted); cursor: pointer }
+summary { padding: 10px 0; min-height: 44px; border-radius: 8px; color: var(--fj-color-text-muted); cursor: pointer }
 
 .chat { display: flex; flex-direction: column; min-height: 0; flex: 1 }
 .myname { display: flex; gap: 10px; align-items: center; padding: 10px 16px; font-size: .875rem; white-space: nowrap }
@@ -81,7 +85,6 @@ summary { padding: 10px 0; color: var(--fj-color-text-muted); cursor: pointer }
 #messages li div { display: flex; flex-wrap: wrap; gap: 2px 8px; align-items: center; font-size: .8125rem }
 #messages time { color: var(--fj-color-text-muted) }
 #messages .fj-badge--info { background: #1d4ed8; text-shadow: none }
-#messages .fj-badge--info::before { display: none }
 #say { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 16px; border-top: 1px solid #bae6fd; background: #eaf6ff }
 #say .fj-input { flex: 1; min-width: 0 }
 #chat-error { flex-basis: 100%; font-size: .875rem; color: #9f1239 }
@@ -92,18 +95,35 @@ summary { padding: 10px 0; color: var(--fj-color-text-muted); cursor: pointer }
 #video { width: 100%; height: 100%; object-fit: contain }
 #panel { position: absolute; inset: 0; margin: auto; width: min(420px, 100% - 32px); height: fit-content; background: #f3faff }
 #panel .fj-window__body { padding: 28px; background: none }
-#panel #status { font-size: 1.375rem; font-weight: 300; line-height: 1.3; color: #075985; text-wrap: balance }
-#panel #status:not([hidden]) + form { margin-top: 20px }
+#status { text-wrap: balance }
+#panel #status, #name-label { font-size: 1.5rem; font-weight: 400; line-height: 1.25; color: #075985 }
+#hint { margin-top: 8px; color: var(--fj-color-text-muted); text-wrap: pretty }
+#hint:empty { display: none }
+.renaming #theater { z-index: 2 }
+.renaming #theater::after { content: ''; position: fixed; inset: 0; background: rgb(8 47 73 / .55) }
+.renaming #panel { position: fixed; z-index: 1 }
 #who { display: grid; gap: 12px }
-#name-label { font-size: 1.375rem; font-weight: 300; line-height: 1.25; color: #075985 }
 #controls { position: absolute; right: 16px; bottom: 16px; left: 16px; display: flex; flex-wrap: wrap; justify-content: end; gap: 8px; transition: opacity .2s }
 .idle #theater { cursor: none }
 .idle #controls:not(:focus-within) { opacity: 0 }
 .viewer > .chat { width: 350px; height: calc(100dvh - 24px); margin: 12px 12px 12px 0; background: #f3faff }
 .playing > .chat { margin-left: 12px }
-#close { position: relative; width: 22px; height: 22px }
+#close { position: relative; width: 24px; height: 24px }
 #close::after { content: '×'; position: absolute; inset: 0; display: grid; place-items: center; color: #4c0519; font: 700 16px/1 sans-serif }
-#close::before { content: ''; position: absolute; inset: -11px }
+#close::before { content: ''; position: absolute; inset: -10px }
+
+/* Every control answers the pointer and the press. */
+.fj-button, .fj-segmented-control__item, #close, fieldset label { transition: transform .15s, filter .15s, box-shadow .15s }
+@media (hover: hover) and (pointer: fine) {
+  .fj-button:hover:not(:disabled) { filter: brightness(1.1) }
+  .fj-button--glass:hover:not(:disabled) { filter: brightness(.96) }
+  fieldset:enabled label:hover { transform: translateY(-2px); box-shadow: inset 0 1px 0 #fff, 0 6px 16px rgb(2 132 199 / .28) }
+  #close:hover { transform: none; filter: brightness(1.12) }
+  summary:hover { color: var(--fj-color-text) }
+}
+.fj-button:active:not(:disabled) { transform: translateY(1px) scale(.985); filter: brightness(.92) }
+.fj-segmented-control__item:active, fieldset:enabled label:active { transform: scale(.985); filter: brightness(.95) }
+#close:active { transform: scale(.9); filter: brightness(.9) }
 
 @media (max-width: 1000px) {
   .room { grid-template-columns: minmax(0, 1fr); height: auto; padding: 12px; gap: 12px }
@@ -119,7 +139,19 @@ summary { padding: 10px 0; color: var(--fj-color-text-muted); cursor: pointer }
   #theater { height: auto }
   .viewer > .chat { width: auto; height: auto; margin: 0; border-radius: 16px 16px 0 0 }
   #panel .fj-window__body { padding: 18px }
+  #panel #status, #name-label { font-size: 1.25rem }
   #controls { right: 8px; bottom: 8px; left: 8px; gap: 6px }
   #controls .fj-button { padding-inline: 12px }
+}
+/* A phone on its side: the chat goes beside the picture, where the room is. */
+@media (max-height: 500px) and (min-width: 560px) {
+  .viewer, .viewer:has(#chat:not([hidden])) { grid-template: minmax(0, 1fr) / minmax(0, 1fr) auto }
+  .viewer > .chat { width: min(300px, 42vw); height: 100dvh; border-radius: 0 }
+  .viewer > .chat .fj-window__header { padding-block: 6px }
+  .viewer #say { padding: 8px 12px }
+  #panel .fj-window__body { padding: 14px 18px }
+  #who { grid-template-columns: 1fr 1fr; gap: 8px }
+  #who > :not(button) { grid-column: 1 / -1 }
+  #save:has(+ [hidden]) { grid-column: 1 / -1 }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important } }

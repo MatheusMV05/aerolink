@@ -61,7 +61,7 @@ const online = () => ws.readyState === WebSocket.OPEN
 const send = msg => online() && ws.send(JSON.stringify(msg))
 
 function setLink(link) {
-  $('link').value = link ?? 'Criando link…'
+  $('link').value = link ?? 'Criando link, leva uns 10 segundos'
   for (const id of ['copy', 'whats', 'send']) $(id).disabled = !link
 }
 
@@ -70,7 +70,7 @@ function handle(msg) {
   chat.handle(msg)
   if (msg.updated) {
     $('update').hidden = false
-    $('update').textContent = `Versão ${msg.updated} instalada. Feche e abra o app quando quiser usá-la; o link vai mudar.`
+    $('update').textContent = `Versão ${msg.updated} instalada. Para usá-la, feche e abra o app. O link vai mudar.`
   }
   if (msg.type === 'ready') { sendName(); $('share').disabled = false; setLink(msg.link) }
   if (msg.type === 'link') setLink(msg.link)

@@ -38,6 +38,7 @@ const chat = createChat({
 
 function showChat(on) {
   $('chat').hidden = !on
+  $('toggle').hidden = on
   $('toggle').setAttribute('aria-expanded', String(on))
   if (on) chat.opened()
 }
@@ -45,20 +46,38 @@ function showChat(on) {
 const playing = () => pc?.connectionState === 'connected'
 
 function showPanel(withForm) {
+  const renaming = entered && withForm
   $('who').hidden = !withForm
-  $('status').hidden = playing() || !entered
-  $('panel').hidden = $('who').hidden && $('status').hidden
+  $('cancel').hidden = !renaming
+  $('privacy').hidden = renaming
+  $('state').hidden = playing() || !entered || withForm
+  $('panel').hidden = $('who').hidden && $('state').hidden
+  setText($('panel-title'), renaming ? 'Mudar nome' : 'Transmissão ao vivo')
+  document.body.classList.toggle('renaming', renaming)
+  $('controls').hidden = !entered || renaming
+  $('chat').inert = renaming
 }
 
-function waiting(text) {
+function setText(el, value) {
+  if (el.textContent !== value) el.textContent = value
+}
+
+function doneRenaming() {
+  $('name').value = name
+  showPanel(false)
+  $('rename').focus()
+}
+
+function waiting(text, hint = '') {
   pc?.close()
   pc = sid = null
   video.srcObject = null
   document.body.classList.remove('playing')
   $('sound').hidden = $('full').hidden = true
-  $('status').textContent = text
-  // Keep the form only if the person is typing in it.
-  showPanel(document.activeElement === $('name'))
+  setText($('status'), text)
+  setText($('hint'), hint)
+  // Do not pull the form away from someone changing their name.
+  showPanel(entered && !$('who').hidden)
 }
 
 function connect() {
@@ -66,16 +85,16 @@ function connect() {
   ws = new WebSocket(`${scheme}://${location.host}/view?key=${encodeURIComponent(location.hash.slice(1))}`)
   ws.onmessage = e => handle(JSON.parse(e.data))
   ws.onclose = e => {
-    if (e.code === 4002) return waiting('A sala está cheia. Tente de novo mais tarde.')
-    waiting('Sem conexão com a transmissão. Confira o link. Tentando de novo…')
+    if (e.code === 4002) return waiting('A sala está cheia', 'Peça para alguém sair e recarregue esta página.')
+    waiting('Sem conexão com a transmissão', 'Confira o link com quem o enviou. Esta página continua tentando sozinha.')
     setTimeout(connect, 2000)
   }
 }
 
 async function handle(msg) {
   chat.handle(msg)
-  if (msg.type === 'ready') { iceServers = msg.iceServers; sendInfo(); waiting('Esperando a transmissão começar…') }
-  if (msg.type === 'stop') waiting('A transmissão parou. Esperando recomeçar…')
+  if (msg.type === 'ready') { iceServers = msg.iceServers; sendInfo(); waiting('A transmissão ainda não começou', 'Deixe esta página aberta: a imagem aparece aqui sozinha.') }
+  if (msg.type === 'stop') waiting('A transmissão parou', 'Se ela voltar, a imagem aparece aqui sozinha.')
   if (msg.type !== 'signal') return
   if (msg.description && msg.sid !== sid) newPeer(msg.sid)
   if (!pc || msg.sid !== sid) return
@@ -89,7 +108,7 @@ async function handle(msg) {
 }
 
 function newPeer(id) {
-  waiting('Conectando…')
+  waiting('Conectando')
   let hasAudio = false
   sid = id
   const me = pc = new RTCPeerConnection({ iceServers, bundlePolicy: 'max-bundle' })
@@ -105,8 +124,11 @@ function newPeer(id) {
   }
   me.onconnectionstatechange = () => {
     if (me !== pc) return
-    if (me.connectionState === 'disconnected') $('status').textContent = 'Conexão instável…'
-    if (me.connectionState === 'failed') $('status').textContent = 'Não foi possível conectar direto por esta rede. Tentando de novo…'
+    if (me.connectionState === 'disconnected') setText($('status'), 'Conexão instável, reconectando')
+    if (me.connectionState === 'failed') {
+      setText($('status'), 'Esta rede bloqueou a conexão')
+      setText($('hint'), 'Tentando de novo. Se não funcionar, troque entre Wi-Fi e dados móveis.')
+    }
     document.body.classList.toggle('playing', playing())
     $('full').hidden = !playing()
     $('sound').hidden = !playing() || !hasAudio
@@ -119,11 +141,10 @@ function enter() {
   store('sessionStorage', 'entered', '1')
   $('name-label').textContent = 'Seu nome'
   $('save').textContent = 'Salvar nome'
-  $('controls').hidden = false
-  $('status').textContent = 'Conectando…'
+  setText($('status'), 'Conectando')
   $('name').blur()
   showPanel(false)
-  showChat(matchMedia('(min-width: 801px)').matches)
+  showChat(matchMedia('(min-width: 801px) and (min-height: 501px)').matches)
   connect()
 }
 
@@ -133,13 +154,13 @@ $('who').onsubmit = e => {
   store('localStorage', 'name', name)
   if (!entered) return enter()
   sendInfo()
-  $('name').blur()
-  showPanel(false)
+  doneRenaming()
 }
+$('cancel').onclick = doneRenaming
+addEventListener('keydown', e => { if (e.key === 'Escape' && entered && !$('who').hidden) doneRenaming() })
 $('rename').onclick = () => {
-  const show = $('who').hidden
-  showPanel(show)
-  if (show) $('name').focus()
+  showPanel(true)
+  $('name').select()
 }
 $('sound').onclick = () => {
   video.muted = !video.muted
