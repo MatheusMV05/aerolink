@@ -38,3 +38,7 @@ Faça commit das mudanças e rode:
     npm run release
 
 Isso testa, aumenta a versão e envia a tag. O GitHub Actions testa de novo, gera o executável e publica. Para gerar só no seu PC: `npm run build`.
+
+## Licença e contribuições
+
+O AeroLink é software livre sob a [GPL-3.0](LICENSE). Veja [como contribuir](CONTRIBUTING.md): qualquer pessoa pode propor mudanças, e quem mantém o projeto decide o que entra e publica as versões.

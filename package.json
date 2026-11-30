@@ -1,6 +1,7 @@
 {
   "name": "aerolink",
   "private": true,
+  "license": "GPL-3.0-only",
   "type": "module",
   "engines": {
     "node": ">=22.9"

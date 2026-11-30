@@ -31,6 +31,7 @@ try {
 
   // The licenses require their text to travel with the copies.
   const licenses = [
+    ['AeroLink (código-fonte: https://github.com/MatheusMV05/aerolink)', 'LICENSE'],
     ['Node.js', `https://raw.githubusercontent.com/nodejs/node/${process.version}/LICENSE`],
     ['cloudflared', 'https://raw.githubusercontent.com/cloudflare/cloudflared/master/LICENSE'],
     ['cloudflared (npm)', 'node_modules/cloudflared/LICENSE'],
