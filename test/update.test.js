@@ -6,7 +6,7 @@ import { once } from 'node:events'
 import { mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { cleanUp, isNewer, swap, update } from '../update.js'
+import { ASSET, cleanUp, isNewer, swap, update } from '../update.js'
 
 test('compares versions by number and ignores malformed ones', () => {
   assert.ok(isNewer('v1.10.0', '1.9.9'))
@@ -40,7 +40,7 @@ test('never touches the app unless the release is newer, intact and able to star
   const server = http.createServer((req, res) => {
     if (req.url === '/file') return res.end('not a program')
     const url = `http://127.0.0.1:${server.address().port}/file`
-    res.writeHead(status).end(JSON.stringify({ tag_name: tag, assets: [{ name: 'CompartilharTela.exe', digest, browser_download_url: url }] }))
+    res.writeHead(status).end(JSON.stringify({ tag_name: tag, assets: [{ name: ASSET, digest, browser_download_url: url }] }))
   }).listen(0, '127.0.0.1')
   await once(server, 'listening')
   const go = (t, d, s = 200) => {

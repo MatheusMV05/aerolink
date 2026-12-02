@@ -4,12 +4,19 @@ on:
     tags: ['v*']
 permissions:
   contents: write
+env:
+  # Pinned so the same tag always ships the same tunnel.
+  CLOUDFLARED_VERSION: '2026.11.2'
 jobs:
-  release:
-    runs-on: windows-latest
-    env:
-      # Pinned so the same tag always ships the same tunnel.
-      CLOUDFLARED_VERSION: '2026.11.2'
+  build:
+    strategy:
+      matrix:
+        include:
+          - os: windows-latest
+            asset: CompartilharTela.exe
+          - os: ubuntu-latest
+            asset: CompartilharTela-linux
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -20,9 +27,22 @@ jobs:
       - run: npm run build
       - name: Check that the executable starts and matches the tag
         shell: bash
-        run: test "v$(./dist/CompartilharTela.exe --version | tr -d '\r\n')" = "$GITHUB_REF_NAME"
+        run: test "v$(./dist/${{ matrix.asset }} --version | tr -d '\r\n')" = "$GITHUB_REF_NAME"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.asset }}
+          path: dist/${{ matrix.asset }}
+          if-no-files-found: error
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
       - name: Publish
-        shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" dist/CompartilharTela.exe --verify-tag --generate-notes
+        run: gh release create "$GITHUB_REF_NAME" dist/CompartilharTela.exe dist/CompartilharTela-linux --verify-tag --generate-notes

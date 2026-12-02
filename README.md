@@ -4,11 +4,11 @@
 
 Compartilhe a tela do seu PC por um link. Quem recebe assiste no navegador, sem instalar nada.
 
-**[Baixar para Windows](https://github.com/MatheusMV05/aerolink/releases/latest/download/CompartilharTela.exe)**
+**[Baixar para Windows](https://github.com/MatheusMV05/aerolink/releases/latest/download/CompartilharTela.exe)** · **[Baixar para Linux](https://github.com/MatheusMV05/aerolink/releases/latest/download/CompartilharTela-linux)**
 
 ## Como usar
 
-1. Abra o `CompartilharTela.exe`. Para rodar direto do código, use `iniciar.bat` (requer Node 22.9+).
+1. Abra o `CompartilharTela.exe`. No Linux, rode no terminal: `chmod +x CompartilharTela-linux && ./CompartilharTela-linux`. Para rodar direto do código, use `iniciar.bat` ou `./iniciar.sh` (requer Node 22.9+).
 2. Copie o link e envie. Quem recebe só precisa abrir no navegador.
 3. Clique em **Compartilhar tela**.
 
@@ -25,9 +25,10 @@ Alguns celulares em 4G/5G e redes de empresa precisam de um relay (TURN). Crie u
 
 ## Executável para outras pessoas
 
-Baixe a versão mais recente (Windows 64 bits, não precisa instalar nada):
+Baixe a versão mais recente (64 bits, não precisa instalar nada):
 
-https://github.com/MatheusMV05/aerolink/releases/latest/download/CompartilharTela.exe
+- Windows: https://github.com/MatheusMV05/aerolink/releases/latest/download/CompartilharTela.exe
+- Linux: https://github.com/MatheusMV05/aerolink/releases/latest/download/CompartilharTela-linux
 
 Ele se atualiza sozinho: baixa a versão nova em segundo plano, confere e passa a usá-la na próxima abertura. Seu `.env` não vai junto; quem quiser TURN coloca o próprio `.env` ao lado do executável.
 
@@ -37,7 +38,7 @@ Faça commit das mudanças e rode:
 
     npm run release
 
-Isso testa, aumenta a versão e envia a tag. O GitHub Actions testa de novo, gera o executável e publica. Para gerar só no seu PC: `npm run build`.
+Isso testa, aumenta a versão e envia a tag. O GitHub Actions testa de novo, gera os executáveis de Windows e Linux e publica. Para gerar só no seu PC (para o sistema dele): `npm run build`. No Linux, use a Node oficial de nodejs.org; a das distribuições costuma não gerar executáveis.
 
 ## Licença e contribuições
 

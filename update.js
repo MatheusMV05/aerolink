@@ -1,13 +1,13 @@
 import { createHash } from 'node:crypto'
-import { createWriteStream, existsSync, readdirSync, renameSync, rmSync } from 'node:fs'
+import { chmodSync, createWriteStream, existsSync, readdirSync, renameSync, rmSync } from 'node:fs'
 import { basename, dirname, join } from 'node:path'
 import { Readable, Transform } from 'node:stream'
 import { pipeline } from 'node:stream/promises'
 import { promisify } from 'node:util'
 import { execFile } from 'node:child_process'
 
-// Installed versions look for this exact file name, so it must not change.
-const ASSET = 'CompartilharTela.exe'
+// Installed versions look for these exact file names, so they must not change.
+export const ASSET = { win32: 'CompartilharTela.exe', linux: 'CompartilharTela-linux' }[process.platform]
 const run = promisify(execFile)
 
 export function isNewer(candidate, current) {
@@ -22,7 +22,7 @@ export function isNewer(candidate, current) {
 export function cleanUp(exe) {
   const name = basename(exe)
   for (const f of readdirSync(dirname(exe))) {
-    if (!f.startsWith(`${name}.`) || !/\.(old|new\.exe)$/.test(f)) continue
+    if (!f.startsWith(`${name}.`) || !/\.(old|new(\.exe)?)$/.test(f)) continue
     try { rmSync(join(dirname(exe), f)) } catch {}
   }
 }
@@ -39,7 +39,7 @@ export async function update({ feed, version, exe }) {
   const expected = /^sha256:([0-9a-f]{64})$/.exec(asset?.digest)?.[1]
   if (!expected) throw new Error('a versão nova não tem um arquivo verificável')
 
-  const fresh = `${exe}.${process.pid}.new.exe`
+  const fresh = `${exe}.${process.pid}.new${process.platform === 'win32' ? '.exe' : ''}`
   try {
     const download = await fetch(asset.browser_download_url, { headers: { 'User-Agent': 'screenshare' }, signal: AbortSignal.timeout(30 * 60e3) })
     if (!download.ok) throw new Error(`HTTP ${download.status}`)
@@ -47,6 +47,7 @@ export async function update({ feed, version, exe }) {
     const tee = new Transform({ transform(chunk, _, done) { hash.update(chunk); done(null, chunk) } })
     await pipeline(Readable.fromWeb(download.body), tee, createWriteStream(fresh))
     if (hash.digest('hex') !== expected) throw new Error('o arquivo baixado está corrompido')
+    chmodSync(fresh, 0o755)
 
     // A release that cannot start must never replace one that can.
     const { stdout } = await run(fresh, ['--version'], { timeout: 60e3, windowsHide: true })
@@ -58,7 +59,7 @@ export async function update({ feed, version, exe }) {
   }
 }
 
-// Windows lets a running executable be renamed, but not overwritten.
+// Windows lets a running executable be renamed, but not overwritten. On Linux the running copy keeps working too.
 export function swap(exe, fresh) {
   const old = `${exe}.${Date.now()}.old`
   renameSync(exe, old)

@@ -1,16 +1,21 @@
-// Builds dist/CompartilharTela.exe: Node, the app and the tunnel in one file (Node SEA).
+// Builds the app for this system: Node, the app and the tunnel in one file (Node SEA).
 import { build } from 'esbuild'
 import { inject } from 'postject'
 import { execFileSync } from 'node:child_process'
-import { copyFileSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { chmodSync, copyFileSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import { ASSET } from './update.js'
 
-if (process.platform !== 'win32' || process.arch !== 'x64') throw new Error('Rode em um Windows 64 bits.')
+if (!ASSET || process.arch !== 'x64') throw new Error('Rode em um Windows ou Linux 64 bits.')
+const windows = process.platform === 'win32'
+const FUSE = 'NODE_SEA_FUSE_fce680ab2cc467b6e072b8b5df1996b2'
+// Node from Linux distributions is often built without single executable support.
+if (!readFileSync(process.execPath).includes(FUSE)) throw new Error('Esta Node não gera executáveis; use a Node oficial de nodejs.org.')
 
 const { version, feed } = JSON.parse(readFileSync('package.json', 'utf8'))
 const tmp = mkdtempSync(join(tmpdir(), 'screenshare-'))
-const out = process.env.BUILD_OUT ?? 'dist/CompartilharTela.exe'
+const out = process.env.BUILD_OUT ?? join('dist', ASSET)
 try {
   await build({
     entryPoints: ['server.js'],
@@ -54,7 +59,7 @@ try {
     assets: {
       ...assets,
       'frutiger.css': 'node_modules/@frutiger.js/core/dist/styles.css',
-      'cloudflared.exe': 'node_modules/cloudflared/bin/cloudflared.exe',
+      cloudflared: `node_modules/cloudflared/bin/cloudflared${windows ? '.exe' : ''}`,
       'licencas.txt': join(tmp, 'licencas.txt'),
     },
   }))
@@ -63,11 +68,13 @@ try {
   // Finish outside dist, so a failed build never leaves a broken executable to be shared.
   const exe = join(tmp, 'app.exe')
   copyFileSync(process.execPath, exe)
+  chmodSync(exe, 0o755)
   await inject(exe, 'NODE_SEA_BLOB', readFileSync(join(tmp, 'app.blob')), {
-    sentinelFuse: 'NODE_SEA_FUSE_fce680ab2cc467b6e072b8b5df1996b2',
+    sentinelFuse: FUSE,
   })
   mkdirSync('dist', { recursive: true })
   copyFileSync(exe, out)
+  chmodSync(out, 0o755)
   console.log(`Pronto: ${out}`)
 } finally {
   rmSync(tmp, { recursive: true, force: true })

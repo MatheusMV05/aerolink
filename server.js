@@ -1,6 +1,7 @@
 import http from 'node:http'
 import sea from 'node:sea'
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync, writeSync } from 'node:fs'
+import { homedir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { createHash, randomBytes, randomUUID } from 'node:crypto'
@@ -210,16 +211,18 @@ async function waitForDns(hostname) {
   }
 }
 
-// Windows cannot run a program from inside the executable, so the tunnel is unpacked once per version.
+const windows = process.platform === 'win32'
+
+// A program cannot run from inside the executable, so the tunnel is unpacked once per version.
 function unpackTunnel() {
-  const data = embedded('cloudflared.exe')
-  const dir = join(process.env.LOCALAPPDATA, 'screenshare')
-  const file = join(dir, `cloudflared-${createHash('sha256').update(data).digest('hex').slice(0, 16)}.exe`)
+  const data = embedded('cloudflared')
+  const dir = windows ? join(process.env.LOCALAPPDATA, 'screenshare') : join(process.env.XDG_CACHE_HOME || join(homedir(), '.cache'), 'aerolink')
+  const file = join(dir, `cloudflared-${createHash('sha256').update(data).digest('hex').slice(0, 16)}${windows ? '.exe' : ''}`)
   // Compare the contents: a half-written or swapped file must not run.
   if (existsSync(file) && readFileSync(file).equals(data)) return file
   mkdirSync(dir, { recursive: true })
   const part = `${file}.${process.pid}.part`
-  writeFileSync(part, data)
+  writeFileSync(part, data, { mode: 0o755 })
   renameSync(part, file)
   return file
 }
@@ -265,7 +268,9 @@ async function keepUpdated() {
 }
 
 // An absolute path, because Windows would first look for explorer.exe next to this executable.
-const openBrowser = url => execFile(join(process.env.SystemRoot, 'explorer.exe'), [url], () => {})
+const openBrowser = url => windows
+  ? execFile(join(process.env.SystemRoot, 'explorer.exe'), [url], () => {})
+  : execFile('xdg-open', [url], () => {})
 const shouldOpen = packaged ? !process.argv.includes('--no-open') : process.argv.includes('--open')
 const wanted = Number(process.env.PORT ?? 3000)
 
